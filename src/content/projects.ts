@@ -42,15 +42,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'hba1c-explained', categories: ['medical', 'talking-head'], ring: true,
-    title: { en: 'HbA1c, made clear', fr: 'L’HbA1c en clair', ar: 'السكر التراكمي ببساطة' },
-    description: {
-      en: 'Animated gauges and glass panels turn a lab result into something anyone can read.',
-      fr: 'Des jauges animées et des panneaux de verre rendent un résultat d’analyse lisible par tous.',
-      ar: 'مؤشرات متحركة ولوحات زجاجية تجعل نتيجة التحليل مفهومة للجميع.',
-    },
-  },
-  {
     slug: 'palm-grove-villa', categories: ['real-estate'], ring: true,
     title: { en: 'Villa in the palms', fr: 'Villa dans les palmiers', ar: 'فيلا بين النخيل' },
     description: {
@@ -120,15 +111,6 @@ export const projects: Project[] = [
       en: 'The same pitch with a different mood, carried by a cool, cinematic grade.',
       fr: 'Le même message dans une autre ambiance, portée par un étalonnage froid et cinématographique.',
       ar: 'الرسالة نفسها بأجواء مختلفة وألوان باردة سينمائية.',
-    },
-  },
-  {
-    slug: 'laser-eye-surgery', categories: ['medical', 'talking-head'], ring: true,
-    title: { en: 'Best season for laser surgery', fr: 'La bonne saison pour le laser', ar: 'أفضل وقت لليزر العيون' },
-    description: {
-      en: 'A patient’s question answered with icons, checklists and a clear finish.',
-      fr: 'Une question de patient, une réponse en icônes, en listes et en clarté.',
-      ar: 'سؤال من مريض وجواب بالأيقونات والقوائم وخلاصة واضحة.',
     },
   },
   {

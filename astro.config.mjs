@@ -2,9 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // The public address of the site. Used for Google, link previews and the sitemap.
-// Set SITE_URL once you own a domain. On Vercel the project's address is picked up by itself.
-const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const site = process.env.SITE_URL || (vercel ? `https://${vercel}` : 'http://localhost:4321');
+const site = process.env.SITE_URL || 'https://ahmadieffects.com';
 
 export default defineConfig({
   site,

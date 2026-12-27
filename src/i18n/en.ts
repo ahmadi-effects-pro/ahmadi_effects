@@ -1,15 +1,15 @@
 // English text. fr.ts and ar.ts have the same shape. {n} is replaced by a number, {title} by a project title.
 export const en = {
   meta: {
-    title: 'Ahmadi Effects | Video editor and graphic designer, Marrakech',
+    title: 'Ahmadi Effects | Short-form video editor in Marrakech',
     description:
-      'Reels, YouTube videos, villa tours, ads and motion graphics, edited by Ahmadi in Marrakech, Morocco. Watch the work and start a project on WhatsApp.',
+      'Reels, TikToks, Shorts, villa tours, ads and motion graphics, edited by Ahmadi in Marrakech, Morocco. Watch the work and start a project on WhatsApp.',
   },
   skip: 'Skip to content',
   nav: { work: 'Work', services: 'Services', about: 'About', contact: 'Contact', menu: 'Menu', close: 'Close', language: 'Language' },
   hero: {
     lines: ['I edit videos', 'people finish.'],
-    intro: 'I’m Ahmadi, a video editor and graphic designer in Marrakech. I turn raw footage into reels, YouTube videos and ads that hold attention from the first frame.',
+    intro: 'I’m Ahmadi, a short-form video editor and graphic designer in Marrakech. I turn raw footage into Reels, TikToks and Shorts that hold attention from the first frame.',
     primary: 'Let’s work together',
     secondary: 'Explore my work',
     ring: 'Rotating ring of video clips from the portfolio',
@@ -34,7 +34,6 @@ export const en = {
     title: 'What I can do for your video',
     items: {
       short: { name: 'Short-form', text: 'Reels, TikToks and Shorts with a hook in the first second and no dead air after it.' },
-      long: { name: 'YouTube', text: 'Long videos with structure: a strong open, clear chapters and a pace that keeps people there.' },
       cinema: { name: 'Cinematic', text: 'Story, rhythm and atmosphere for places, products and people worth slowing down for.' },
       motion: { name: 'Motion graphics', text: 'Animated type, titles and diagrams that explain an idea faster than words alone.' },
       ads: { name: 'Social ads', text: 'One message, one offer, cut for every placement: vertical, square and wide.' },
@@ -48,7 +47,7 @@ export const en = {
   },
   about: {
     statement: 'Good editing is the reason you didn’t look away. I start with the story, then shape the pace, the type, the sound and the colour around it, frame by frame.',
-    text: 'I’m Ahmadi, a creative video editor and graphic designer. I help creators and brands say what they mean on screen, with the care for detail that makes a video feel expensive and a message easy to remember.',
+    text: 'I’m Ahmadi, a short-form video editor and graphic designer. I help creators and brands say what they mean on screen, with the care for detail that makes a video feel expensive and a message easy to remember.',
     place: 'Based in Marrakech, Morocco. Working with clients online.',
   },
   contact: {
@@ -59,5 +58,5 @@ export const en = {
     message: 'Hi Ahmadi, I have a video project in mind and I’d like to talk about it.',
     float: 'Chat on WhatsApp',
   },
-  footer: { role: 'Creative video editor and graphic designer', top: 'Back to top' },
+  footer: { role: 'Short-form video editor and graphic designer', top: 'Back to top' },
 };

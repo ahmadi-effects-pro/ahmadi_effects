@@ -9,16 +9,10 @@ const word = lang === 'ar' ? [t.motionWord] : [...t.motionWord];
 <section class="services wrap" id="services">
   <h2>{t.title}</h2>
   <ul class="track" data-services>
-    {(['short', 'long', 'cinema', 'motion', 'ads', 'finish'] as const).map((key, i) => (
+    {(['short', 'cinema', 'motion', 'ads', 'finish'] as const).map((key, i) => (
       <li class:list={['clip', `clip--${key}`, { 'is-active': i === 0 }]} data-service={key}>
         <div class="visual" aria-hidden={key === 'finish' ? undefined : 'true'}>
           {key === 'short' && cuts.map((slug, c) => <img class="cut" style={`--c:${c}`} src={media(slug).poster} alt="" loading="lazy" width="720" height="1280" />)}
-          {key === 'long' && (
-            <>
-              <img src={media('villa-without-limits').poster} alt="" loading="lazy" width="720" height="1280" />
-              <div class="chapters"><i></i><i></i><i></i><i></i></div>
-            </>
-          )}
           {key === 'cinema' && (
             <>
               <video muted loop playsinline preload="none" data-preview={media('new-build-villa').preview} poster={media('new-build-villa').poster}></video>
@@ -27,7 +21,7 @@ const word = lang === 'ar' ? [t.motionWord] : [...t.motionWord];
           )}
           {key === 'motion' && (
             <div class="kinetic">
-              {[0, 1, 2, 3].map((row) => <span style={`--r:${row}`}>{word.map((ch, n) => <i style={`--n:${n}`}>{ch}</i>)}</span>)}
+              {[0, 1, 2].map((row) => <span style={`--r:${row}`}>{word.map((ch, n) => <i style={`--n:${n}`}>{ch}</i>)}</span>)}
             </div>
           )}
           {key === 'ads' && <div class="crop"><video muted loop playsinline preload="none" data-preview={media('missed-calls').preview} poster={media('missed-calls').poster}></video></div>}
@@ -58,7 +52,7 @@ const word = lang === 'ar' ? [t.motionWord] : [...t.motionWord];
     position: relative; flex: 1 1 0; min-width: 0; border-radius: 18px; overflow: hidden; background: var(--panel); isolation: isolate;
     transition: flex-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .clip.is-active { flex-grow: 7; }
+  .clip.is-active { flex-grow: 6; }
   .clip::after {
     content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: background-color 0.5s;
     background: linear-gradient(to top, rgb(8 10 11 / 0.94), rgb(8 10 11 / 0.55) 30%, transparent 55%) rgb(8 10 11 / 0.58);
@@ -66,7 +60,7 @@ const word = lang === 'ar' ? [t.motionWord] : [...t.motionWord];
   .clip.is-active::after { background-color: transparent; }
 
   h3 { position: static; }
-  h3 button { text-align: start; font-weight: 740; font-stretch: 118%; letter-spacing: -0.025em; line-height: 1.1; }
+  h3 button { text-align: start; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; }
   :global([lang='ar']) h3 button { letter-spacing: 0; line-height: 1.4; }
   .clip:not(.is-active) h3 button { position: absolute; inset: 0; z-index: 2; width: 100%; }
   h3 button span { position: absolute; z-index: 2; bottom: 1.5rem; left: 50%; translate: -50%; font-size: 1.375rem; line-height: 1.2; writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
@@ -87,24 +81,6 @@ const word = lang === 'ar' ? [t.motionWord] : [...t.motionWord];
   .is-active .cut { animation-play-state: running; object-position: 50% 30%; }
   @keyframes cut { 0% { visibility: visible; scale: 1.08; } 8.3% { scale: 1.16; } 16.6%, 100% { visibility: hidden; } }
 
-  /* YouTube: chapters filling under the picture. */
-  .clip--long img { object-position: 50% 62%; }
-  .is-active.clip--long img { animation: drift 14s ease-in-out infinite alternate; }
-  @keyframes drift { from { scale: 1.02; } to { scale: 1.18; } }
-  .chapters { position: absolute; z-index: 2; inset: auto 2rem 12.5rem; display: grid; grid-template-columns: 2fr 3fr 4fr 2.5fr; gap: 4px; opacity: 0; transition: opacity 0.4s; }
-  .is-active .chapters { opacity: 1; }
-  .chapters i { height: 5px; border-radius: 3px; background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 0 / 0 100% rgb(255 255 255 / 0.35); }
-  :global([dir='rtl']) .chapters i { background-position: 100% 0; }
-  .is-active .chapters i { animation: fill 9s linear infinite; }
-  .chapters i:nth-child(1) { --a: 0%; } 
-  @keyframes fill { 0% { background-size: 0 100%; } 25%, 100% { background-size: 100% 100%; } }
-  .is-active .chapters i:nth-child(2) { animation-name: fill2; }
-  .is-active .chapters i:nth-child(3) { animation-name: fill3; }
-  .is-active .chapters i:nth-child(4) { animation-name: fill4; }
-  @keyframes fill2 { 0%, 25% { background-size: 0 100%; } 50%, 100% { background-size: 100% 100%; } }
-  @keyframes fill3 { 0%, 50% { background-size: 0 100%; } 80%, 100% { background-size: 100% 100%; } }
-  @keyframes fill4 { 0%, 80% { background-size: 0 100%; } 97%, 100% { background-size: 100% 100%; } }
-
   /* Cinematic: the frame closes to widescreen. */
   .bar { position: absolute; inset-inline: 0; height: 13%; background: var(--black); transform: scaleY(0); transition: transform 1.4s 0.3s cubic-bezier(0.65, 0, 0.2, 1); }
   .bar--top { top: 0; transform-origin: top; }
@@ -113,13 +89,13 @@ const word = lang === 'ar' ? [t.motionWord] : [...t.motionWord];
 
   /* Motion graphics: type with a pulse. */
   .clip--motion { background: var(--lime); }
-  .kinetic { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--black); font-weight: 800; font-size: clamp(4rem, 9vw, 9rem); line-height: 0.86; letter-spacing: -0.04em; padding-bottom: 11rem; }
+  .kinetic { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--black); font-weight: 800; font-size: clamp(4rem, 9vw, 9rem); line-height: 1; letter-spacing: -0.05em; padding-bottom: 11rem; }
   :global([lang='ar']) .kinetic { letter-spacing: 0; line-height: 1.2; }
-  .kinetic span { display: flex; }
-  .kinetic i { font-style: normal; font-stretch: 62%; }
+  .kinetic span { display: flex; overflow: clip; overflow-clip-margin: 0.06em; }
+  .kinetic i { font-style: normal; }
   .clip:not(.is-active) .kinetic { display: none; }
-  .is-active .kinetic i { animation: pulse 2.4s calc(var(--n) * 0.13s + var(--r) * 0.2s) ease-in-out infinite; }
-  @keyframes pulse { 0%, 100% { font-stretch: 62%; font-weight: 300; } 45% { font-stretch: 125%; font-weight: 900; } }
+  .is-active .kinetic i { animation: roll 3.6s calc(var(--n) * 0.06s + var(--r) * 0.14s) cubic-bezier(0.7, 0, 0.2, 1) infinite backwards; }
+  @keyframes roll { 0% { transform: translateY(115%); } 26%, 74% { transform: none; } 100% { transform: translateY(-115%); } }
   .clip--motion::after { background: rgb(8 10 11 / 0.2); }
   .clip--motion.is-active::after { background: none; }
   .clip--motion:is(.is-active, :not(.is-active)) h3 button span, .clip--motion .text { color: var(--black); }
@@ -149,7 +125,7 @@ const word = lang === 'ar' ? [t.motionWord] : [...t.motionWord];
   .compare:has(input:focus-visible) .handle::after { outline: 3px solid var(--white); outline-offset: 3px; }
   .tag { position: absolute; top: 1.25rem; padding: 0.25rem 0.75rem; border-radius: 99px; background: var(--black); font-size: 0.875rem; font-weight: 600; pointer-events: none; }
   .tag--before { left: 1.25rem; } .tag--after { right: 1.25rem; }
-  .caption { position: absolute; inset: 52% 1rem auto; text-align: center; font-weight: 750; font-stretch: 112%; font-size: clamp(1.25rem, 2.2vw, 2rem); text-shadow: 0 2px 14px rgb(0 0 0 / 0.7); pointer-events: none; }
+  .caption { position: absolute; inset: 52% 1rem auto; text-align: center; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(1.25rem, 2.2vw, 2rem); text-shadow: 0 2px 14px rgb(0 0 0 / 0.7); pointer-events: none; }
   .caption span { opacity: 0.28; }
   .is-active .caption span { animation: speak 3.5s calc(var(--n) * 0.42s) steps(1) infinite; }
   @keyframes speak { 0% { opacity: 1; color: var(--lime); } 12% { color: var(--white); opacity: 1; } 75%, 100% { opacity: 0.28; } }
@@ -161,7 +137,6 @@ const word = lang === 'ar' ? [t.motionWord] : [...t.motionWord];
     h3 button span { writing-mode: horizontal-tb; rotate: none; translate: none; left: auto; inset-inline-start: 1.5rem; bottom: 1.75rem; font-size: 1.1875rem; }
     .clip.is-active h3 button span { inset-inline: 1.5rem; bottom: 7.25rem; font-size: 1.875rem; }
     .text { inset-inline: 1.5rem; inset-block-end: 1.5rem; width: auto; min-height: 4.75rem; }
-    .chapters { inset: auto 1.5rem 12rem; }
     .is-active .crop { scale: 0.62; inset: 0 -4rem 11rem; }
     .kinetic { font-size: 5rem; }
     .caption { inset-block-start: 44%; }

@@ -2,15 +2,15 @@ import type { Copy } from './index';
 
 export const fr: Copy = {
   meta: {
-    title: 'Ahmadi Effects | Monteur vidéo et graphiste à Marrakech',
+    title: 'Ahmadi Effects | Monteur vidéo format court à Marrakech',
     description:
-      'Reels, vidéos YouTube, visites de villas, publicités et motion design, montés par Ahmadi à Marrakech. Découvrez les projets et lancez le vôtre sur WhatsApp.',
+      'Reels, TikToks, Shorts, visites de villas, publicités et motion design, montés par Ahmadi à Marrakech. Découvrez les projets et lancez le vôtre sur WhatsApp.',
   },
   skip: 'Aller au contenu',
   nav: { work: 'Projets', services: 'Services', about: 'À propos', contact: 'Contact', menu: 'Menu', close: 'Fermer', language: 'Langue' },
   hero: {
     lines: ['Des vidéos vues', 'jusqu’à la fin.'],
-    intro: 'Je suis Ahmadi, monteur vidéo et graphiste à Marrakech. Je transforme vos rushes en reels, vidéos YouTube et publicités qui captent l’attention dès la première image.',
+    intro: 'Je suis Ahmadi, monteur vidéo format court et graphiste à Marrakech. Je transforme vos rushes en Reels, TikToks et Shorts qui captent l’attention dès la première image.',
     primary: 'Travaillons ensemble',
     secondary: 'Voir mes projets',
     ring: 'Anneau rotatif de clips vidéo du portfolio',
@@ -35,7 +35,6 @@ export const fr: Copy = {
     title: 'Ce que je peux faire pour votre vidéo',
     items: {
       short: { name: 'Format court', text: 'Reels, TikToks et Shorts avec une accroche dès la première seconde, et aucun temps mort ensuite.' },
-      long: { name: 'YouTube', text: 'Des vidéos longues bien construites : une ouverture forte, des chapitres clairs et un rythme qui retient.' },
       cinema: { name: 'Cinématique', text: 'Récit, rythme et atmosphère pour les lieux, les produits et les personnes qui méritent qu’on s’arrête.' },
       motion: { name: 'Motion design', text: 'Textes animés, titres et schémas qui expliquent une idée plus vite que des mots seuls.' },
       ads: { name: 'Publicités', text: 'Un message, une offre, déclinés pour chaque emplacement : vertical, carré et large.' },
@@ -49,7 +48,7 @@ export const fr: Copy = {
   },
   about: {
     statement: 'Un bon montage, c’est la raison pour laquelle vous n’avez pas détourné les yeux. Je pars de l’histoire, puis je façonne le rythme, le texte, le son et la couleur, image par image.',
-    text: 'Je suis Ahmadi, monteur vidéo créatif et graphiste. J’aide les créateurs et les marques à faire passer leur message à l’écran, avec un souci du détail qui donne de la valeur à la vidéo et rend l’idée facile à retenir.',
+    text: 'Je suis Ahmadi, monteur vidéo format court et graphiste. J’aide les créateurs et les marques à faire passer leur message à l’écran, avec un souci du détail qui donne de la valeur à la vidéo et rend l’idée facile à retenir.',
     place: 'Basé à Marrakech, au Maroc. Je travaille avec mes clients en ligne.',
   },
   contact: {
@@ -60,5 +59,5 @@ export const fr: Copy = {
     message: 'Bonjour Ahmadi, j’ai un projet vidéo en tête et j’aimerais en discuter.',
     float: 'Discuter sur WhatsApp',
   },
-  footer: { role: 'Monteur vidéo créatif et graphiste', top: 'Haut de page' },
+  footer: { role: 'Monteur vidéo format court et graphiste', top: 'Haut de page' },
 };

@@ -1,8 +1,7 @@
 ---
-import '@fontsource-variable/archivo/standard.css';
+import '@fontsource-variable/inter-tight/wght.css';
 import '@fontsource-variable/alexandria/wght.css';
 import '../styles/global.css';
-import latin from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
 import arabic from '@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2?url';
 import { copy, languages, type Lang } from '../i18n';
 import { site } from '../content/site';
@@ -37,7 +36,7 @@ const schema = {
     {Object.entries(languages).map(([code, l]) => <link rel="alternate" hreflang={code} href={url(l.path)} />)}
     <link rel="alternate" hreflang="x-default" href={url('/')} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href={lang === 'ar' ? arabic : latin} as="font" type="font/woff2" crossorigin />
+    {lang === 'ar' && <link rel="preload" href={arabic} as="font" type="font/woff2" crossorigin />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.brand} />
     <meta property="og:title" content={meta.title} />

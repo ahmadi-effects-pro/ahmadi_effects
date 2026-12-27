@@ -50,7 +50,10 @@ const schema = {
     <link rel="canonical" href={canonical} />
     {Object.entries(languages).map(([code, l]) => <link rel="alternate" hreflang={code} href={url(l.path)} />)}
     <link rel="alternate" hreflang="x-default" href={url('/')} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-photo-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon-photo-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {lang === 'ar' && <link rel="preload" href={arabicPreload} as="font" crossorigin />}
     {graphikCss && <style is:inline set:html={graphikCss} />}
     <meta property="og:type" content="website" />

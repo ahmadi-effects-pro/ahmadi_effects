@@ -1,0 +1,18 @@
+---
+interface Props { name: 'whatsapp' | 'instagram' | 'play' | 'close' | 'menu' | 'previous' | 'next'; size?: number }
+const { name, size = 22 } = Astro.props;
+const paths = {
+  whatsapp: '<path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.980L2 22l5.15-1.350A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.060.8.82-2.98-.2-.3a8.21 8.21 0 1 1 6.92 3.810Zm4.5-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.08-.4-.12-.56.13-.16.24-.64.8-.78.96-.14.17-.29.19-.54.06a6.73 6.73 0 0 1-3.35-2.92c-.25-.44.25-.4.72-1.350.08-.16.04-.3-.02-.42-.06-.13-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08c0 1.230.89 2.41 1.02 2.580.12.17 1.76 2.69 4.27 3.77 1.590.69 2.210.75 3 .63.49-.07 1.46-.6 1.67-1.170.2-.58.2-1.070.14-1.18-.06-.1-.23-.16-.48-.290Z"/>',
+  instagram: '<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/>',
+  play: '<path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.500.87l12.5-7.5a1 1 0 0 0 0-1.740L8.5 3.630A1 1 0 0 0 7 4.500Z"/>',
+  close: '<path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m5 5 14 14M19 5 5 19"/>',
+  menu: '<path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M3 8h18M3 16h18"/>',
+  previous: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m15 5-7 7 7 7"/>',
+  next: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/>',
+};
+---
+<svg class:list={['icon', `icon--${name}`]} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" set:html={paths[name]} />
+<style>
+  .icon { flex: none; }
+  :global([dir='rtl']) :is(.icon--previous, .icon--next) { transform: scaleX(-1); }
+</style>

@@ -1,0 +1,49 @@
+---
+import { copy, type Lang } from '../i18n';
+import { projects, media } from '../content/projects';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang].about;
+const stills = projects.filter((p) => p.ring);
+const columns = [0, 1, 2].map((c) => stills.filter((_, i) => i % 3 === c));
+---
+<section class="about" id="about" data-about>
+  <div class="wall" aria-hidden="true">
+    <div class="plane">
+      {columns.map((col, c) => (
+        <div class="col" data-wall={c % 2 ? 1 : -1}>
+          {[...col, ...col].slice(0, 5).map((p) => <img src={media(p.slug).posterSmall} alt="" loading="lazy" width="360" height="640" />)}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="body wrap">
+    <h2 class="visually-hidden">{copy[lang].nav.about}</h2>
+    <p class="statement display" data-statement>{t.statement.split(' ').map((w) => <><span>{w}</span>{' '}</>)}</p>
+    <div class="details">
+      <p>{t.text}</p>
+      <p class="place">{t.place}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { position: relative; overflow: clip; padding-block: var(--section); min-height: 100svh; display: flex; align-items: center; }
+  .body { position: relative; width: 100%; }
+  .statement { max-width: 62%; font-size: clamp(1.75rem, 3.7vw, 3.75rem); line-height: 1.08; font-weight: 700; text-wrap: pretty; }
+  :global([lang='ar']) .statement { line-height: 1.55; font-weight: 650; }
+  .details { max-width: 34rem; margin-top: clamp(2rem, 4vw, 3.5rem); display: grid; gap: 1rem; }
+  .place { color: var(--grey); }
+
+  .wall { position: absolute; inset-block: 0; inset-inline-end: 0; width: 42%; perspective: 1100px; mask-image: linear-gradient(to left, #000 45%, transparent); }
+  :global([dir='rtl']) .wall { mask-image: linear-gradient(to right, #000 45%, transparent); }
+  .plane { position: absolute; inset: -20% -22% -20% 4%; display: flex; gap: 1rem; transform: rotateY(-24deg) rotateX(8deg) rotateZ(6deg); }
+  :global([dir='rtl']) .plane { inset: -20% 4% -20% -22%; transform: rotateY(24deg) rotateX(8deg) rotateZ(-6deg); }
+  .col { flex: 1; display: grid; gap: 1rem; align-content: start; will-change: transform; }
+  .col img { width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 860px) {
+    .about { flex-direction: column; align-items: stretch; gap: 3rem; }
+    .statement { max-width: none; }
+    .wall { position: relative; order: 2; width: 100%; height: 24rem; mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent) !important; }
+    .plane { inset: -20% -6% !important; }
+  }
+</style>

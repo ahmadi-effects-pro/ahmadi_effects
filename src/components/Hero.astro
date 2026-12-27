@@ -1,0 +1,95 @@
+---
+import { copy, type Lang } from '../i18n';
+import { projects, media } from '../content/projects';
+import { whatsappLink } from '../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang];
+const ring = projects.filter((p) => p.ring && !p.wide).map(({ slug }) => ({ slug, ...media(slug) }));
+// Arabic letters join, so Arabic animates line by line. Latin animates letter by letter.
+const split = (line: string) => (lang === 'ar' ? [line] : [...line]);
+let n = 0;
+---
+<section class="hero" data-hero>
+  <div class="stage">
+    <div class="ring" data-ring data-clips={JSON.stringify(ring)} role="img" aria-label={t.hero.ring}>
+      <div class="fallback" aria-hidden="true">
+        {ring.slice(0, 5).map((c) => <img src={c.posterSmall} alt="" width="360" height="640" />)}
+      </div>
+    </div>
+    <div class="shade" data-hero-shade></div>
+
+    <div class="copy wrap" data-hero-copy>
+      <h1>
+        <span class="visually-hidden">{t.hero.lines.join(' ')}</span>
+        {t.hero.lines.map((line) => (
+          <span class="line" aria-hidden="true">{split(line).map((ch) => <span class="ch" style={`--i:${n++}`}>{ch === ' ' ? '\u00a0' : ch}</span>)}</span>
+        ))}
+      </h1>
+      <div class="side">
+        <p>{t.hero.intro}</p>
+        <div class="actions">
+          <a class="button button--lime" href={whatsappLink(t.contact.message)} target="_blank" rel="noopener">{t.hero.primary}</a>
+          <a class="button button--line" href="#work">{t.hero.secondary}</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="inside display" data-hero-inside aria-hidden="true">{t.hero.inside.replace('{n}', String(projects.length))}</p>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; height: 230svh; }
+  .stage { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; }
+  .ring { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }
+  .ring:active { cursor: grabbing; }
+  .ring :global(canvas) { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: 0; transition: opacity 0.8s; }
+  .ring.is-ready :global(canvas) { opacity: 1; }
+
+  .fallback { display: none; position: absolute; inset: 12% 0 auto; justify-content: center; gap: 1rem; perspective: 900px; }
+  .ring.is-static .fallback { display: flex; }
+  .fallback img { width: min(24vw, 15rem); height: auto; border-radius: 14px; }
+  .fallback img:nth-child(1) { transform: rotateY(38deg); }
+  .fallback img:nth-child(2) { transform: rotateY(20deg); }
+  .fallback img:nth-child(4) { transform: rotateY(-20deg); }
+  .fallback img:nth-child(5) { transform: rotateY(-38deg); }
+
+  .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, var(--black) 4%, rgb(8 10 11 / 0.86) 26%, transparent 58%); }
+
+  .copy { position: absolute; inset: auto 0 0; padding-bottom: clamp(1.75rem, 4.5svh, 3.5rem); pointer-events: none; }
+  .copy a { pointer-events: auto; }
+  h1 { font-size: var(--hero-size); }
+  .line { display: block; white-space: nowrap; }
+  .side { display: flex; align-items: end; justify-content: space-between; gap: 2rem 4rem; margin-top: clamp(1.25rem, 3svh, 2.25rem); }
+  .side p { max-width: 35rem; color: #d9dedd; text-wrap: pretty; }
+  .actions { display: flex; gap: 0.75rem; flex: none; }
+
+  .inside {
+    position: absolute; inset: auto 0 9svh; padding-inline: var(--gutter); text-align: center; pointer-events: none;
+    font-size: clamp(1.5rem, 3.6vw, 3.25rem); opacity: 0; text-shadow: 0 0 40px var(--black), 0 0 12px var(--black);
+  }
+
+  /* The headline opens like a clip being stretched on the timeline. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ch { display: inline-block; animation: stretch 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(0.1s + var(--i) * 0.028s); }
+    :global([lang='ar']) .ch { animation-name: thicken; animation-delay: calc(0.1s + var(--i) * 0.16s); }
+  }
+  @keyframes stretch { from { font-stretch: 62%; font-weight: 300; } }
+  @keyframes thicken { from { font-weight: 100; } }
+
+  @media (max-width: 1080px) {
+    .side { flex-direction: column; align-items: start; }
+  }
+  @media (max-width: 640px) {
+    :global(:root) { --hero-size: 11.4vw; }
+    :global(:root[lang='fr']) { --hero-size: 9.7vw; }
+    :global(:root[lang='ar']) { --hero-size: 10.3vw; }
+    .hero { height: 200svh; }
+    .side p { font-size: 0.9688rem; }
+    .actions { width: 100%; }
+    .actions .button { flex: 1; padding-inline: 0.75rem; font-size: 0.9375rem; }
+    .shade { background: linear-gradient(to top, var(--black) 22%, rgb(8 10 11 / 0.88) 42%, transparent 66%); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero { height: 100svh; min-height: 34rem; } }
+  @media (max-height: 620px) and (min-width: 641px) { .side { margin-top: 0.75rem; } }
+</style>

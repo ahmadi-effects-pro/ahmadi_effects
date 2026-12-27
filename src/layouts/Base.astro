@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/archivo/standard.css';
+import '@fontsource-variable/alexandria/wght.css';
+import '../styles/global.css';
+import latin from '@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2?url';
+import arabic from '@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2?url';
+import { copy, languages, type Lang } from '../i18n';
+import { site } from '../content/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { meta } = copy[lang];
+const url = (path: string) => new URL(path, Astro.site).href;
+const canonical = url(languages[lang].path);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.brand,
+  description: meta.description,
+  url: canonical,
+  image: url('/og.jpg'),
+  telephone: `+${site.whatsapp}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Marrakech', addressCountry: 'MA' },
+  sameAs: [site.instagram],
+};
+---
+<!doctype html>
+<html lang={lang} dir={languages[lang].dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="theme-color" content="#080a0b" />
+    <link rel="canonical" href={canonical} />
+    {Object.entries(languages).map(([code, l]) => <link rel="alternate" hreflang={code} href={url(l.path)} />)}
+    <link rel="alternate" hreflang="x-default" href={url('/')} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={lang === 'ar' ? arabic : latin} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={languages[lang].og} />
+    <meta property="og:image" content={url('/og.jpg')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{copy[lang].skip}</a>
+    <slot />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: fixed; inset-block-start: 0.75rem; inset-inline-start: 0.75rem; z-index: 100;
+    padding: 0.75rem 1.25rem; background: var(--lime); color: var(--black); border-radius: 99px; font-weight: 650;
+    transform: translateY(-200%);
+  }
+  .skip:focus { transform: none; }
+</style>

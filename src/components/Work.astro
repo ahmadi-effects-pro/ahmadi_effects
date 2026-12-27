@@ -1,0 +1,59 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { categories, projects, type Category } from '../content/projects';
+import { copy, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang].work;
+const used = (Object.keys(categories) as Category[])
+  .map((key) => ({ key, count: projects.filter((p) => p.categories.includes(key)).length }))
+  .filter((c) => c.count > 0);
+---
+<section class="work wrap" id="work" data-work>
+  <div class="head">
+    <h2>{t.title}</h2>
+    <p>{t.intro}</p>
+  </div>
+
+  <div class="filters" role="group" aria-label={t.filter}>
+    <button type="button" data-filter="all" aria-pressed="true">{t.all} <span>{projects.length}</span></button>
+    {used.map(({ key, count }) => (
+      <button type="button" data-filter={key} aria-pressed="false">{categories[key][lang]} <span>{count}</span></button>
+    ))}
+  </div>
+
+  <ul class="grid" data-grid>
+    {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+  </ul>
+
+  <div class="more" data-more hidden>
+    <button class="button button--line" type="button">{t.more.replace('{n}', String(projects.length))}</button>
+  </div>
+</section>
+
+<style>
+  .work { padding-block: var(--section); }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 3rem; }
+  .head p { max-width: 26rem; color: var(--grey); }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: clamp(2rem, 4vw, 3.5rem); }
+  .filters button { min-height: 2.75rem; padding: 0.5rem 1.125rem; border-radius: 99px; background: var(--panel); font-weight: 560; transition: background-color 0.3s, color 0.3s; }
+  .filters button:hover { background: var(--line); }
+  .filters button[aria-pressed='true'] { background: var(--lime); color: var(--black); }
+  .filters span { opacity: 0.65; margin-inline-start: 0.25rem; font-variant-numeric: tabular-nums; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.5rem, 4.5vw, 4.5rem) clamp(1rem, 2.4vw, 2.5rem); }
+  .grid > :global([hidden]) { display: none; }
+  /* The middle column sits lower, so the wall reads as depth and not as a table. */
+  @media (min-width: 861px) {
+    .grid { padding-bottom: 7rem; }
+    .grid > :global(li:nth-child(3n + 2 of :not([hidden]))) { translate: 0 7rem; }
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 0.875rem; }
+  }
+  @media (max-width: 640px) {
+    .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+    .filters button { flex: none; }
+  }
+  .more { display: flex; justify-content: center; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .more[hidden] { display: none; }
+</style>

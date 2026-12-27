@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+import { copy, languages, type Lang } from '../i18n';
+import { site, whatsappLink } from '../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang];
+const links = [['#work', t.nav.work], ['#services', t.nav.services], ['#about', t.nav.about]];
+---
+<header class="header wrap" data-header>
+  <a class="logo" href={languages[lang].path} aria-label={site.brand} dir="ltr">
+    <span>Ahmadi</span><span class="logo__mark"><Icon name="play" size={13} /></span><span>Effects</span>
+  </a>
+
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle data-open={t.nav.menu} data-close={t.nav.close}>
+    <span class="visually-hidden" data-menu-label>{t.nav.menu}</span>
+    <span class="toggle__open"><Icon name="menu" size={26} /></span>
+    <span class="toggle__close"><Icon name="close" size={26} /></span>
+  </button>
+
+  <div class="menu" id="menu" data-menu>
+    <nav aria-label={t.nav.menu}>
+      <ul class="links">
+        {links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <ul class="langs" aria-label={t.nav.language}>
+      {Object.entries(languages).map(([code, l]) => (
+        <li><a href={l.path} lang={code} hreflang={code} aria-label={l.label} aria-current={code === lang ? 'true' : undefined}>{l.short}</a></li>
+      ))}
+    </ul>
+    <a class="button button--lime cta" href={whatsappLink(t.contact.message)} target="_blank" rel="noopener">{t.hero.primary}</a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed; inset: 0 0 auto; z-index: 40; height: 5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: transform 0.5s var(--ease), background-color 0.4s;
+  }
+  .header.is-solid { background: color-mix(in srgb, var(--black) 92%, transparent); }
+  .header.is-hidden:not(:focus-within) { transform: translateY(-100%); }
+
+  .logo { display: inline-flex; align-items: center; gap: 0.4rem; font-family: 'Archivo Variable', sans-serif; font-weight: 750; font-stretch: 118%; letter-spacing: -0.02em; font-size: 1.125rem; }
+  .logo__mark { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 6px; background: var(--lime); color: var(--black); }
+
+  .menu { display: flex; align-items: center; gap: clamp(1.25rem, 2.6vw, 2.5rem); }
+  .links { display: flex; gap: clamp(1.25rem, 2.6vw, 2.5rem); font-weight: 550; }
+  .links a { padding-block: 0.75rem; background: linear-gradient(var(--lime), var(--lime)) no-repeat 0 calc(100% - 0.5rem) / 0 2px; transition: background-size 0.4s var(--ease); }
+  .links a:hover { background-size: 100% 2px; }
+  .langs { display: flex; font-size: 0.9375rem; font-weight: 600; }
+  .langs a { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; color: var(--grey); border-radius: 99px; transition: color 0.3s; }
+  .langs a:hover { color: var(--white); }
+  .langs a[aria-current] { color: var(--lime); }
+  .cta { min-height: 2.75rem; padding: 0.5rem 1.25rem; font-size: 0.9375rem; }
+  .toggle { display: none; }
+
+  @media (max-width: 860px) {
+    .toggle { display: grid; place-items: center; width: 3rem; height: 3rem; margin-inline-end: -0.7rem; z-index: 2; }
+    .toggle > span { grid-area: 1 / 1; }
+    .toggle[aria-expanded='false'] .toggle__close, .toggle[aria-expanded='true'] .toggle__open { display: none; }
+    .logo { z-index: 2; }
+    .menu {
+      position: fixed; inset: 0; height: 100dvh; padding: 6.5rem var(--gutter) 2rem; background: var(--black);
+      flex-direction: column; align-items: stretch; gap: 2rem;
+      visibility: hidden; clip-path: inset(0 0 100% 0);
+      transition: clip-path 0.55s var(--ease), visibility 0s 0.55s;
+    }
+    .menu.is-open { visibility: visible; clip-path: inset(0); transition-delay: 0s; }
+    .links { flex-direction: column; gap: 0.25rem; font-size: 2.5rem; font-weight: 750; font-stretch: 118%; letter-spacing: -0.03em; line-height: 1.2; }
+    :global([lang='ar']) .links { letter-spacing: 0; }
+    .langs { margin-top: auto; margin-inline-start: -0.75rem; font-size: 1.125rem; }
+    .cta { min-height: 3.5rem; font-size: 1rem; }
+    .header:has(.menu.is-open) { transform: none; }
+  }
+</style>

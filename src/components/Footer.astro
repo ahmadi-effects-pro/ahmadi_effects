@@ -1,0 +1,22 @@
+---
+import { copy, type Lang } from '../i18n';
+import { site, whatsappLink } from '../content/site';
+const { lang } = Astro.props as { lang: Lang };
+const t = copy[lang];
+---
+<footer class="footer wrap">
+  <p><strong dir="ltr">{site.brand}</strong><br />{t.footer.role}</p>
+  <ul>
+    <li><a href={whatsappLink(t.contact.message)} target="_blank" rel="noopener" dir="ltr">{site.phoneLabel}</a></li>
+    <li><a href={site.instagram} target="_blank" rel="noopener" dir="ltr">{site.instagramHandle}</a></li>
+    <li><a href="#main">{t.footer.top}</a></li>
+  </ul>
+</footer>
+<style>
+  .footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; padding-block: 3rem; color: var(--grey); font-size: 0.9688rem; }
+  strong { color: var(--white); font-weight: 680; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+  a { display: inline-block; padding-block: 0.625rem; transition: color 0.3s; }
+  a:hover { color: var(--lime); }
+  @media (max-width: 640px) { .footer { padding-bottom: 6.5rem; } }
+</style>

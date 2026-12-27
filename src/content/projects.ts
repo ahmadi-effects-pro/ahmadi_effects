@@ -31,6 +31,10 @@ export interface Project {
   wide?: boolean;
 }
 
+// The clip facing the visitor when the site opens. It needs ring: true.
+// Its neighbours in the ring show on its left and right.
+export const openingClip = 'gueliz-blue-set';
+
 export const projects: Project[] = [
   {
     slug: 'villa-without-limits', categories: ['real-estate'], ring: true,

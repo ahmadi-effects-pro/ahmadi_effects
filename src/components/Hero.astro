@@ -1,19 +1,22 @@
 ---
 import { copy, type Lang } from '../i18n';
-import { projects, media } from '../content/projects';
+import { projects, media, openingClip } from '../content/projects';
 import { whatsappLink } from '../content/site';
 const { lang } = Astro.props as { lang: Lang };
 const t = copy[lang];
 const ring = projects.filter((p) => p.ring && !p.wide).map(({ slug }) => ({ slug, ...media(slug) }));
+const opening = Math.max(0, ring.findIndex((c) => c.slug === openingClip));
+// The still version shows the same clips: the opening clip in the middle, its neighbours around it.
+const stills = Array.from({ length: Math.min(5, ring.length) }, (_, i) => ring[(opening - 2 + i + ring.length) % ring.length]);
 // Arabic letters join, so Arabic animates line by line. Latin animates letter by letter.
 const split = (line: string) => (lang === 'ar' ? [line] : [...line]);
 let n = 0;
 ---
 <section class="hero" data-hero>
   <div class="stage">
-    <div class="ring" data-ring data-clips={JSON.stringify(ring)} role="img" aria-label={t.hero.ring}>
+    <div class="ring" data-ring data-clips={JSON.stringify(ring)} data-opening={opening} role="img" aria-label={t.hero.ring}>
       <div class="fallback" aria-hidden="true">
-        {ring.slice(0, 5).map((c) => <img src={c.posterSmall} alt="" width="360" height="640" />)}
+        {stills.map((c) => <img src={c.posterSmall} alt="" width="360" height="640" />)}
       </div>
     </div>
     <div class="shade" data-hero-shade></div>

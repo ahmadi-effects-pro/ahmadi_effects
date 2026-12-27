@@ -152,7 +152,10 @@ export function createRing(root: HTMLElement, progress: { value: number }, env: 
   const pointer = new Vector2(9, 9);
   const parallax = new Vector2();
   const raycaster = new Raycaster();
-  let spin = env.reducedMotion ? 0.35 : -1.5;
+  // The entrance turns the ring by 1.9 / 2.1, so start that much earlier (and a touch more,
+  // for the slow drift) to settle with the opening clip in front.
+  const front = -Number(root.dataset.opening ?? 0) * step;
+  let spin = env.reducedMotion ? front : front - 1.9 / 2.1 - 0.35;
   let velocity = 0;
   let dragging = false, moved = 0, lastX = 0;
   let hovered: Card | null = null;

@@ -40,5 +40,5 @@ Use `wide: true` for 16:9 videos and `ring: true` to put a vertical clip in the 
 
 ## Put it online
 
-On Vercel or Netlify, import the repository. The defaults work: build with `npm run build`, publish `dist`.
+On Cloudflare Pages, connect the repository, choose the Astro preset, build with `npm run build` and publish `dist`. Set `SITE_URL` to the site's address. Each file must stay under 25 MB. Vercel's free plan is for non-commercial sites only.
 When you own a domain, set the environment variable `SITE_URL` (for example `https://example.com`) so Google and link previews use the right address.

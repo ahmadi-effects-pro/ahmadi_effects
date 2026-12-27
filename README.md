@@ -33,6 +33,7 @@ Use `wide: true` for 16:9 videos and `ring: true` to put a vertical clip in the 
 | --- | --- |
 | WhatsApp number, Instagram | `src/content/site.ts` |
 | All text | `src/i18n/en.ts`, `fr.ts`, `ar.ts` |
+| Arabic font | `src/fonts/` (see the README there) |
 | Colours | top of `src/styles/global.css` |
 | Before and after stills | `public/media/_grade/` |
 | Link preview image | `public/og.jpg` (1200 × 630) |

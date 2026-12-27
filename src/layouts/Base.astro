@@ -1,8 +1,11 @@
 ---
 import '@fontsource-variable/inter-tight/wght.css';
-import '@fontsource-variable/alexandria/wght.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
 import '../styles/global.css';
-import arabic from '@fontsource-variable/alexandria/files/alexandria-arabic-wght-normal.woff2?url';
+import plexBold from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2?url';
 import { copy, languages, type Lang } from '../i18n';
 import { site } from '../content/site';
 
@@ -11,6 +14,18 @@ const { lang } = Astro.props;
 const { meta } = copy[lang];
 const url = (path: string) => new URL(path, Astro.site).href;
 const canonical = url(languages[lang].path);
+
+// Licensed Graphik Arabic files dropped into src/fonts are picked up here. See src/fonts/README.md.
+const weights: [RegExp, number][] = [[/semi-?bold/i, 600], [/medium/i, 500], [/bold/i, 700], [/regular/i, 400]];
+const graphik = Object.entries(import.meta.glob<string>('../fonts/*.{woff2,woff,otf,ttf}', { eager: true, query: '?url', import: 'default' }))
+  .flatMap(([file, src]) => {
+    const weight = weights.find(([name]) => name.test(file))?.[1];
+    return weight ? [{ src, weight }] : [];
+  });
+const graphikCss = graphik
+  .map(({ src, weight }) => `@font-face{font-family:'Graphik Arabic Web';font-weight:${weight};font-display:swap;src:url(${src})}`)
+  .join('');
+const arabicPreload = graphik.find((f) => f.weight === 700)?.src ?? plexBold;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -36,7 +51,8 @@ const schema = {
     {Object.entries(languages).map(([code, l]) => <link rel="alternate" hreflang={code} href={url(l.path)} />)}
     <link rel="alternate" hreflang="x-default" href={url('/')} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {lang === 'ar' && <link rel="preload" href={arabic} as="font" type="font/woff2" crossorigin />}
+    {lang === 'ar' && <link rel="preload" href={arabicPreload} as="font" crossorigin />}
+    {graphikCss && <style is:inline set:html={graphikCss} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.brand} />
     <meta property="og:title" content={meta.title} />

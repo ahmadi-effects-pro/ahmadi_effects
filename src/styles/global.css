@@ -27,7 +27,7 @@
     color-scheme: dark;
   }
   :root[lang='fr'] { --hero-size: min(10vw, 20svh); }
-  :root[lang='ar'] { --hero-size: min(9vw, 19svh); }
+  :root[lang='ar'] { --hero-size: min(10.6vw, 20svh); }
 
   html { background: var(--black); scroll-padding-top: 5rem; }
   body {
@@ -39,7 +39,7 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
-  :root[lang='ar'] body { font-family: 'Alexandria Variable', var(--sans); line-height: 1.8; }
+  :root[lang='ar'] body { font-family: 'Graphik Arabic Web', 'IBM Plex Sans Arabic', var(--sans); line-height: 1.8; }
 
   h1, h2, .display {
     font-weight: 700;
@@ -47,6 +47,7 @@
     line-height: 1;
     text-wrap: balance;
   }
+  :root[lang='ar'] * { letter-spacing: 0 !important; } /* spacing breaks joined letters */
   :root[lang='ar'] :is(h1, h2, .display) { letter-spacing: 0; line-height: 1.3; font-weight: 700; }
   h2 { font-size: clamp(2.625rem, 6.6vw, 6rem); }
   section[id] { scroll-margin-top: -3.5rem; }

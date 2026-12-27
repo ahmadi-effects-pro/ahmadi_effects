@@ -52,7 +52,7 @@ if (!reducedMotion) {
   // Contact: the lime panel opens to full width.
   gsap.fromTo('[data-contact] > div', { clipPath: 'inset(12% 9% 0% 9% round 56px)' }, {
     clipPath: 'inset(0% 0% 0% 0% round 40px)', ease: 'none',
-    scrollTrigger: { trigger: '[data-contact]', start: 'top 95%', end: 'top 30%', scrub: true },
+    scrollTrigger: { trigger: '[data-contact]', start: 'top 95%', end: 'clamp(top 30%)', scrub: true },
   });
 }
 
